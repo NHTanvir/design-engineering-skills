@@ -1,0 +1,38 @@
+{
+  "name": "design-engineering-skills",
+  "version": "0.1.0",
+  "private": true,
+  "description": "design-engineering-skills is a Markdown skill pack that gives AI agents sourced rules for UI layout, states and motion.",
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "ai-agents",
+    "frontend",
+    "design-engineering",
+    "ui-animation",
+    "css",
+    "accessibility",
+    "interaction-design",
+    "web-performance",
+    "codex",
+    "cursor",
+    "skill-md",
+    "markdown"
+  ],
+  "homepage": "https://github.com/NHTanvir/design-engineering-skills",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NHTanvir/design-engineering-skills.git"
+  },
+  "license": "MIT",
+  "author": "NHTanvir",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "check": "npm run -s validate && npm test"
+  }
+}
