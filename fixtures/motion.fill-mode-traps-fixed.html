@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>motion.fill-mode-traps-fixed</title>
+<style>
+  body { margin: 0; padding: 1.5rem; font: 1rem/1.5 system-ui, sans-serif; color: #1c1c21; background: #f6f6f4; }
+  .panel { width: 22rem; max-width: 100%; box-sizing: border-box; min-height: 9rem; margin-block: 1rem; padding: 1rem; border: 1px solid #77757f; background: #fff; }
+  @keyframes enter { from { opacity: 0; transform: translateY(0.5rem); } to { opacity: 1; transform: none; } }
+  .bad { animation: enter 240ms ease-out both; }
+  .good { animation: enter 240ms ease-out backwards; }
+  .bar { position: fixed; inset-inline: 0; padding: 0.5rem 1rem; color: #fff; }
+  .bad .bar { inset-block-end: 0; background: #a8201a; }
+  .good .bar { inset-block-end: 0; background: #1f6b3a; }
+</style>
+<h1>Where does the fixed bar stick?</h1>
+<p>Both bars have <code>position: fixed</code> and sit inside a panel that has finished its animation.</p>
+<div class="panel bad">Fill mode <code>both</code>: the bar is trapped in the panel, although the last frame is <code>transform: none</code>.
+  <div class="bar">Trapped</div></div>
+<div class="panel good">Fill mode <code>backwards</code>: the bar is at the bottom of the window.
+  <div class="bar">Fixed to the window</div></div>

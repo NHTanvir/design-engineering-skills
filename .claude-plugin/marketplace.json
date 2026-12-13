@@ -1,0 +1,7 @@
+{
+  "name": "design-engineering-skills",
+  "owner": { "name": "NHTanvir", "url": "https://github.com/NHTanvir" },
+  "plugins": [
+    { "name": "design-engineering", "source": "./", "description": "Sourced rules for UI layout, states, forms, colour, motion and performance.", "version": "0.1.0" }
+  ]
+}

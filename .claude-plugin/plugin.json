@@ -1,0 +1,9 @@
+{
+  "name": "design-engineering",
+  "version": "0.1.0",
+  "description": "Sourced rules for UI layout, states, forms, colour, motion and performance.",
+  "author": { "name": "NHTanvir", "url": "https://github.com/NHTanvir" },
+  "homepage": "https://github.com/NHTanvir/design-engineering-skills",
+  "repository": "https://github.com/NHTanvir/design-engineering-skills",
+  "license": "MIT"
+}

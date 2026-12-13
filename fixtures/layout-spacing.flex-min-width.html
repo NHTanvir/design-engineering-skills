@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>layout-spacing.flex-min-width</title>
+<style>
+  body { margin: 0; padding: 1.5rem; font: 1rem/1.5 system-ui, sans-serif; color: #1c1c21; background: #f6f6f4; }
+  .row { display: flex; gap: 1rem; align-items: center; width: 20rem; margin-block: 0.5rem 1.5rem; padding: 0.75rem; box-sizing: border-box; border: 1px solid #77757f; background: #fff; }
+  .name { flex: 1; overflow: visible; white-space: nowrap; }
+  .good .name { min-width: 0; }
+  .name span { display: block; }
+  .good .name span { overflow: hidden; text-overflow: ellipsis; }
+  button { flex: none; font: inherit; }
+</style>
+<h1>A long file name in a row</h1>
+<p>Without <code>min-width: 0</code> the button is pushed out of the box:</p>
+<div class="row bad"><div class="name"><span>quarterly-report-final-version-2026-12.pdf</span></div><button type="button">Open</button></div>
+<p>With <code>min-width: 0</code> the name gets shorter:</p>
+<div class="row good"><div class="name"><span>quarterly-report-final-version-2026-12.pdf</span></div><button type="button">Open</button></div>
