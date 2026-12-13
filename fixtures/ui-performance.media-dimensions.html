@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ui-performance.media-dimensions</title>
+<style>
+  body { margin: 0; padding: 1.5rem; font: 1rem/1.5 system-ui, sans-serif; color: #1c1c21; background: #f6f6f4; }
+  .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 18rem)); gap: 1.5rem; }
+  img { display: block; max-width: 100%; height: auto; background: #d9d8d3; }
+</style>
+<h1>Load the pictures</h1>
+<p><button type="button" id="load">Load both pictures</button> Watch the text under them.</p>
+<div class="columns">
+  <div><img id="bad" alt="Grey area"><p>No <code>width</code> and <code>height</code>: this text jumps down.</p></div>
+  <div><img id="good" alt="Grey area" width="400" height="225"><p>With <code>width</code> and <code>height</code>: this text stays.</p></div>
+</div>
+<script>
+  const picture = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="225"><rect width="400" height="225" fill="#77757f"/></svg>');
+  document.getElementById("load").addEventListener("click", () => {
+    for (const id of ["bad", "good"]) document.getElementById(id).src = picture;
+  });
+</script>
