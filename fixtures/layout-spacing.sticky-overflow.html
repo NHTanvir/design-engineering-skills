@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>layout-spacing.sticky-overflow</title>
+<style>
+  body { margin: 0; padding: 1.5rem; font: 1rem/1.5 system-ui, sans-serif; color: #1c1c21; background: #f6f6f4; }
+  .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 14rem)); gap: 1rem; }
+  .column { border: 1px solid #77757f; background: #fff; }
+  .column p { margin: 0; padding: 1rem; min-height: 70rem; }
+  .head { position: sticky; inset-block-start: 0; padding: 0.5rem 1rem; color: #fff; }
+  .bad { overflow: hidden; }
+  .bad .head { background: #a8201a; }
+  .good { overflow: clip; }
+  .good .head { background: #1f6b3a; }
+</style>
+<h1>Scroll down</h1>
+<p>Both headings have <code>position: sticky</code>.</p>
+<div class="columns">
+  <div class="column bad"><div class="head">overflow: hidden</div><p>This heading scrolls away: it sticks to this box, and this box never scrolls.</p></div>
+  <div class="column good"><div class="head">overflow: clip</div><p>This heading stays at the top of the window: <code>clip</code> cuts off content without creating a scroll container.</p></div>
+</div>
